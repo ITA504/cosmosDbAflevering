@@ -1,0 +1,74 @@
+﻿@page "/create-support"
+@inject Services.CosmosService Cosmos
+@using BlazorCosmosApp.Models
+
+<h3>Opret support‑henvendelse</h3>
+
+<EditForm Model="_message" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Kategori</label>
+        <InputSelect @bind-Value="_message.Category" class="form-select">
+            <option value="">-- Vælg kategori --</option>
+            <option>Teknisk spørgsmål</option>
+            <option>Fakturerings‑spørgsmål</option>
+            <option>Service spørgsmål</option>
+            <option>Katalog bestilling</option>
+            <option>Andet</option>
+        </InputSelect>
+        <ValidationMessage For="@(() => _message.Category)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Beskrivelse</label>
+        <InputText @bind-Value="_message.Description" class="form-control" rows="5" />
+        <ValidationMessage For="@(() => _message.Description)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Navn</label>
+        <InputText @bind-Value="_message.Name" class="form-control" rows="5" />
+        <ValidationMessage For="@(() => _message.Name)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Telefon</label>
+        <InputText @bind-Value="_message.Phone" class="form-control" rows="5" />
+        <ValidationMessage For="@(() => _message.Phone)" />
+    </div>
+
+    <div class="mb-3">
+        <label>E‑mail (valgfri)</label>
+        <InputText @bind-Value="_message.Email" class="form-control" />
+        <ValidationMessage For="@(() => _message.Email)" />
+    </div>
+    
+    
+
+    <button type="submit" class="btn btn-primary">Opret henvendelse</button>
+</EditForm>
+
+@if (_success)
+{
+    <p class="text-success mt-3">Henvendelsen blev gemt!</p>
+}
+
+@code {
+    private SupportMessage _message = new();
+    private bool _success = false;
+
+    private async Task HandleValidSubmit()
+    {
+        // Hvis brugeren har ladet id‑feltet stå tomt, generér et GUID
+        if (string.IsNullOrWhiteSpace(_message.Id))
+        {
+            _message.Id = Guid.NewGuid().ToString();
+        }
+
+        await Cosmos.AddMessageAsync(_message);
+        _success = true;
+        _message = new(); // nulstil formen
+    }
+}

@@ -1,0 +1,51 @@
+﻿@page "/support-list"
+@inject Services.CosmosService Cosmos
+@using BlazorCosmosApp.Models
+
+<h3>Support‑henvendelser</h3>
+
+@if (_messages == null)
+{
+    <p>Laster …</p>
+}
+else if (!_messages.Any())
+{
+    <p>Ingen henvendelser fundet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Emne</th>
+            <th>Navn</th>
+            <th>Telefon</th>
+            <th>E-mail</th>
+            <th>Beskrivelse</th>
+            <th>Oprettet</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var msg in _messages)
+        {
+            <tr>
+                <td>@msg.Category</td>
+                <td>@msg.Name</td>
+                <td>@msg.Phone</td>
+                <td>@msg.Email</td>
+                <td>@msg.Description</td>
+                <td>@msg.Date.ToLocalTime()</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<SupportMessage>? _messages;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _messages = await Cosmos.GetAllMessagesAsync();
+    }
+}
