@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlazorCosmosApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0954306a81d4ecbfa313b9aafe4579d7afd5ee85")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlazorCosmosApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlazorCosmosApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
